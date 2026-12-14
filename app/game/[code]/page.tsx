@@ -1,9 +1,18 @@
 "use client";
+import { Suspense } from "react";
 import { useParams } from "next/navigation";
 import { useGame } from "@/lib/game";
 import { Lobby, Write, Guess, End, ghost } from "@/components/screens";
 
-export default function Game() {
+export default function Page() {
+  return (
+    <Suspense fallback={<p>Connexion…</p>}>
+      <Game />
+    </Suspense>
+  );
+}
+
+function Game() {
   const { code } = useParams<{ code: string }>();
   const { state, error, act } = useGame(code.toUpperCase());
   const Screen = state && { waiting: Lobby, submitting: Write, playing: Guess, finished: End }[state.status];
