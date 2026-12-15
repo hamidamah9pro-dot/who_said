@@ -26,6 +26,7 @@ export async function api<T>(path: string, body?: object, token = ""): Promise<T
 export function useGame(code: string) {
   const [state, setState] = useState<State | null>(null);
   const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
   const token = () => localStorage.getItem(tokenKey(code)) ?? "";
 
   const refresh = useCallback(async () => {
@@ -44,11 +45,14 @@ export function useGame(code: string) {
   }, [refresh]);
 
   const act: Act = async (action, body = {}) => {
+    if (busy) return; // évite les doubles clics
+    setBusy(true);
     try {
       setError("");
       await api(`${action}.php`, { code, ...body }, token());
       await refresh();
     } catch (e) { setError((e as Error).message); }
+    finally { setBusy(false); }
   };
-  return { state, error, act };
+  return { state, error, act, busy };
 }
