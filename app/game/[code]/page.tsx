@@ -18,7 +18,7 @@ function Game() {
       {error && <p role="alert" className="text-red-400">{error}</p>}
       {state && Screen ? (
         <>
-          <p className="text-neutral-400">Salon {state.code}, manche {state.round}</p>
+          <p className="caption">Salon {state.code}, manche {state.round}</p>
           <Screen s={state} act={act} />
           {state.is_host && ["submitting", "playing"].includes(state.status) && (
             <button className={ghost} onClick={() => confirm("Terminer la partie ?") && act("end_game")}>Terminer la partie</button>
