@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Qui nous ?",
-    short_name: "qui ?",
+    name: "Qui de nous ?",
+    short_name: "qui de nous ?",
     description: "Le jeu entre amis",
     start_url: "/",
     display: "standalone",
