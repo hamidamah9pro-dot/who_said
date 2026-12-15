@@ -22,13 +22,13 @@ export default function Home() {
   }
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-4 bg-violet-950 p-6 text-white">
+    <main className="shell flex-col justify-center gap-4 bg-transparent p-6 text-white">
       <h1 className="text-6xl font-black leading-none -rotate-2">Qui a balancé&nbsp;?</h1>
       <input className={field} placeholder="Ton pseudo" maxLength={20} value={name} onChange={(e) => setName(e.target.value)} />
       <button className={btn} onClick={() => enter("create_room")}>Créer un salon</button>
       <input className={field} placeholder="Code du salon" maxLength={5} value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} />
       <button className={btn} onClick={() => enter("join_room")}>Rejoindre</button>
-      {error && <p role="alert" className="text-rose-300">{error}</p>}
+      {error && <p role="alert" className="text-red-400">{error}</p>}
     </main>
   );
 }

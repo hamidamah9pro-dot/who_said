@@ -3,17 +3,17 @@ import { useState } from "react";
 import Link from "next/link";
 import type { Act, State } from "@/lib/game";
 
-export const btn = "rounded-xl bg-yellow-300 p-4 text-lg font-bold text-violet-950 disabled:opacity-40";
-export const ghost = "rounded-xl border-2 border-violet-400 p-3 font-semibold";
-export const field = "w-full rounded-xl bg-white p-4 text-violet-950";
+export const btn = "min-h-14 rounded-xl bg-red-600 p-4 text-lg font-bold text-white transition hover:bg-red-500 active:scale-95 disabled:opacity-40";
+export const ghost = "rounded-xl border-2 border-neutral-600 transition hover:border-red-500 p-3 font-semibold";
+export const field = "w-full rounded-xl border border-neutral-700 bg-neutral-900 p-4 text-base text-white focus:border-red-500 focus:outline-none";
 type Props = { s: State; act: Act };
 
 function Players({ s, info }: { s: State; info: (p: State["players"][number]) => string }) {
   return (
-    <ul className="divide-y divide-violet-800">
+    <ul className="divide-y divide-neutral-800">
       {s.players.map((p) => (
         <li key={p.id} className="flex justify-between py-2">
-          <span>{p.name}{p.id === s.me && " (toi)"}</span><span className="text-violet-300">{info(p)}</span>
+          <span>{p.name}{p.id === s.me && " (toi)"}</span><span className="text-neutral-400">{info(p)}</span>
         </li>
       ))}
     </ul>
@@ -62,7 +62,7 @@ export function Guess({ s, act }: Props) {
   return (
     <>
       <h2 className="text-2xl font-black">Quelqu’un a balancé sur {name(x.target_id)}</h2>
-      <blockquote className="-rotate-1 break-words bg-white p-6 text-2xl font-semibold text-violet-950 shadow-[8px_8px_0_#fde047]">{x.content}</blockquote>
+      <blockquote className="-rotate-1 break-words bg-white p-6 text-2xl font-semibold text-neutral-950 shadow-[8px_8px_0_#dc2626]">{x.content}</blockquote>
       {x.resolved ? (
         <p className="text-xl">{x.correct ? `Trouvé ! C’était ${name(x.author_id)}. +1 point.` : "Raté. Le balanceur reste anonyme."}</p>
       ) : mine ? (
@@ -84,7 +84,7 @@ export function End({ s, act }: Props) {
       <h2 className="text-4xl font-black">Classement final</h2>
       <ol className="flex flex-col gap-2">
         {s.players.map((p) => (
-          <li key={p.id} className={`flex justify-between rounded-xl p-4 font-bold ${rank(p.score) === 1 ? "bg-yellow-300 py-8 text-2xl text-violet-950" : "bg-violet-900"}`}>
+          <li key={p.id} className={`flex justify-between rounded-xl p-4 font-bold ${rank(p.score) === 1 ? "bg-red-600 py-8 text-2xl text-white" : "bg-neutral-800"}`}>
             <span>{rank(p.score)}. {p.name}</span><span>{p.score} pt</span>
           </li>
         ))}
