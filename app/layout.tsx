@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Bangers } from "next/font/google";
+import InstallPromptBanner from "@/components/InstallPromptBanner";
 import "./globals.css";
 
 const bangers = Bangers({ subsets: ["latin"], weight: "400", variable: "--font-bangers" });
@@ -15,7 +16,10 @@ export const viewport: Viewport = { themeColor: "#0a0a0a", viewportFit: "cover" 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fr">
-      <body className={bangers.variable}>{children}</body>
+      <body className={bangers.variable}>
+        {children}
+        <InstallPromptBanner />
+      </body>
     </html>
   );
 }
