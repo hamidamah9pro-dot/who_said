@@ -37,7 +37,7 @@ export default function Home() {
   return (
     <main className="shell justify-center" aria-busy={busy !== null}>
       {busy && <div className="bar" />}
-      <h1 className="title text-6xl">Qui a balancé&nbsp;?</h1>
+      <h1 className="title text-6xl">Qui de nous&nbsp;?</h1>
       <div className="self-center"><Avatar seed={name || "?"} size={96} /></div>
       <input className={field} placeholder="Ton pseudo" maxLength={20} value={name} onChange={(e) => setName(e.target.value)} />
       <button className={btn} disabled={!name.trim() || busy !== null} onClick={() => enter("create_room")}>{label("create_room", "Créer un salon")}</button>

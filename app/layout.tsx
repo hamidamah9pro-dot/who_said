@@ -6,7 +6,7 @@ import "./globals.css";
 const bangers = Bangers({ subsets: ["latin"], weight: "400", variable: "--font-bangers" });
 
 export const metadata: Metadata = {
-  title: "Qui a balancé ?",
+  title: "Qui de nous ?",
   description: "Le jeu des secrets entre amis",
   appleWebApp: { capable: true, title: "Balancé ?", statusBarStyle: "black" },
   icons: { apple: "/icon-192.png" },

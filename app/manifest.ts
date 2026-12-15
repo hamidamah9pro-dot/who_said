@@ -2,9 +2,9 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Qui a balancé ?",
-    short_name: "Balancé ?",
-    description: "Le jeu des secrets entre amis",
+    name: "Qui nous ?",
+    short_name: "qui ?",
+    description: "Le jeu entre amis",
     start_url: "/",
     display: "standalone",
     background_color: "#0a0a0a",
